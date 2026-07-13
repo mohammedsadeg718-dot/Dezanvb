@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وب‌دیزاین | طراحی وب حرفه‌ای</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&amp;display=swap');
+        
+        body {
+            font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-link.active {
+            color: #6366f1;
+            font-weight: 600;
+        }
+        .nav-link.active:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 100%;
+            height: 2px;
+            background: #6366f1;
+            border-radius: 2px;
+        }
+        
+        .service-card, .portfolio-card {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                       box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .service-card:hover, .portfolio-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.15);
+        }
+        
+        .portfolio-card img {
+            transition: transform 0.6s ease;
+        }
+        .portfolio-card:hover img {
+            transform: scale(1.08);
+        }
+        
+        .modal {
+            animation: modalPop 0.3s ease forwards;
+        }
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        
+        .hamburger {
+            transition: transform 0.3s ease;
+        }
+        .hamburger.open {
+            transform: rotate(90deg);
+        }
+        
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .section {
+            scroll-margin-top: 80px;
+        }
+    </style>
+</head>
+<body class="bg-zinc-50 text-zinc-800">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-zinc-200 sticky top-0 z-50">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-palette text-white text-3xl"></i>
+                    </div>
+                    <span class="font-extrabold text-3xl tracking-tighter">وب‌دیزاین</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                    <a href="#services" class="nav-link">خدمات</a>
+                    <a href="#portfolio" class="nav-link">نمونه‌کارها</a>
+                    <a href="#about" class="nav-link">درباره ما</a>
+                    <a href="#contact" class="nav-link">تماس</a>
+                </div>
+
+                <div class="hidden md:flex items-center gap-x-3">
+                    <a href="https://t.me/Tachim1388" target="_blank"
+                       class="flex items-center gap-x-2 px-5 py-2.5 border border-zinc-300 hover:bg-zinc-100 rounded-2xl text-sm font-medium transition-all">
+                        <i class="fa-brands fa-telegram text-[#229ED9]"></i>
+                        <span>تلگرام</span>
+                    </a>
+                    <a href="#contact" class="px-6 py-2.5 bg-zinc-900 hover:bg-black text-white rounded-2xl text-sm font-semibold transition-all">
+                        شروع پروژه
+                    </a>
+                </div>
+
+                <!-- Hamburger Button -->
+                <button id="hamburger-btn"
+                        class="md:hidden w-11 h-11 flex items-center justify-center text-2xl text-zinc-700 hover:bg-zinc-100 rounded-2xl transition-all">
+                    <i class="fa-solid fa-bars hamburger"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t bg-white px-6 py-5">
+            <div class="flex flex-col gap-y-4 text-sm font-medium">
+                <a href="#services" class="py-1 nav-link">خدمات</a>
+                <a href="#portfolio" class="py-1 nav-link">نمونه‌کارها</a>
+                <a href="#about" class="py-1 nav-link">درباره ما</a>
+                <a href="#contact" class="py-1 nav-link">تماس</a>
+                
+                <a href="https://t.me/Tachim1388" target="_blank" 
+                   class="mt-2 flex items-center justify-center gap-x-2 py-3 bg-[#229ED9] text-white rounded-2xl font-medium">
+                    <i class="fa-brands fa-telegram"></i>
+                    <span>تلگرام من (@Tachim1388)</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="max-w-screen-xl mx-auto px-6 pt-16 pb-20">
+        <div class="grid md:grid-cols-2 gap-x-12 items-center">
+            <div>
+                <div class="inline-flex items-center gap-x-2 bg-white px-4 py-1.5 rounded-3xl border text-sm mb-6">
+                    <div class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></div>
+                    <span class="font-medium">بیش از ۱۵۰ پروژه موفق</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-extrabold tracking-tighter leading-none">
+                    وبسایت‌هایی که<br>
+                    <span class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">تفاوت</span> می‌سازند
+                </h1>
+                
+                <p class="mt-6 text-xl text-zinc-600 max-w-md">
+                    طراحی و توسعه وبسایت‌های مدرن، سریع و کاربرپسند برای کسب‌وکارهای جدی.
+                </p>
+                
+                <div class="mt-8 flex flex-wrap gap-4">
+                    <a href="#contact" class="px-9 py-4 bg-zinc-900 hover:bg-black text-white font-semibold rounded-3xl flex items-center gap-x-2 text-lg transition-all">
+                        شروع همکاری
+                    </a>
+                    <a href="#portfolio" class="px-9 py-4 border border-zinc-300 hover:bg-white font-semibold rounded-3xl flex items-center gap-x-2 text-lg transition-all">
+                        مشاهده نمونه‌کارها
+                    </a>
+                </div>
+            </div>
+            
+            <div class="relative mt-10 md:mt-0">
+                <img src="https://picsum.photos/id/1015/900/700" class="rounded-3xl shadow-2xl w-full" alt="طراحی وب مدرن">
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section max-w-screen-xl mx-auto px-6 py-16">
+        <div class="text-center mb-12">
+            <span class="font-semibold text-indigo-600">خدمات ما</span>
+            <h2 class="text-4xl font-extrabold tracking-tight mt-2">چه کارهایی انجام می‌دیم؟</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="service-card bg-white p-8 rounded-3xl border border-zinc-100">
+                <div class="w-14 h-14 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-palette text-3xl"></i>
+                </div>
+                <h3 class="font-bold text-2xl mb-3">طراحی UI/UX</h3>
+                <p class="text-zinc-600">رابط کاربری زیبا و تجربه کاربری حرفه‌ای</p>
+            </div>
+            <!-- بقیه سرویس‌ها مثل قبل -->
+            <div class="service-card bg-white p-8 rounded-3xl border border-zinc-100">
+                <div class="w-14 h-14 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-laptop-code text-3xl"></i>
+                </div>
+                <h3 class="font-bold text-2xl mb-3">توسعه فرانت‌اند</h3>
+                <p class="text-zinc-600">کد تمیز، سریع و بهینه با تکنولوژی‌های روز</p>
+            </div>
+            <div class="service-card bg-white p-8 rounded-3xl border border-zinc-100">
+                <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-mobile-alt text-3xl"></i>
+                </div>
+                <h3 class="font-bold text-2xl mb-3">طراحی واکنش‌گرا</h3>
+                <p class="text-zinc-600">نمایش عالی در همه دستگاه‌ها</p>
+            </div>
+            <div class="service-card bg-white p-8 rounded-3xl border border-zinc-100">
+                <div class="w-14 h-14 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-chart-line text-3xl"></i>
+                </div>
+                <h3 class="font-bold text-2xl mb-3">سئو و بهینه‌سازی</h3>
+                <p class="text-zinc-600">سرعت بالا + آماده برای رشد در گوگل</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="section bg-white py-16">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <span class="font-semibold text-indigo-600">نمونه‌کارها</span>
+                    <h2 class="text-4xl font-extrabold tracking-tight">کارهایی که بهشون افتخار می‌کنیم</h2>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div onclick="showModal(0)" class="portfolio-card group bg-white rounded-3xl overflow-hidden border cursor-pointer">
+                    <img src="https://picsum.photos/id/1016/600/380" class="w-full h-56 object-cover" alt="مدلینا">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h4 class="font-bold text-xl">مدلینا</h4>
+                                <p class="text-sm text-zinc-500">فروشگاه آنلاین لباس</p>
+                            </div>
+                            <span class="text-xs px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full">فروشگاهی</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div onclick="showModal(1)" class="portfolio-card group bg-white rounded-3xl overflow-hidden border cursor-pointer">
+                    <img src="https://picsum.photos/id/160/600/380" class="w-full h-56 object-cover" alt="تکنو">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h4 class="font-bold text-xl">تکنو</h4>
+                                <p class="text-sm text-zinc-500">سایت شرکتی فناوری</p>
+                            </div>
+                            <span class="text-xs px-3 py-1 bg-blue-100 text-blue-700 rounded-full">شرکتی</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div onclick="showModal(2)" class="portfolio-card group bg-white rounded-3xl overflow-hidden border cursor-pointer">
+                    <img src="https://picsum.photos/id/201/600/380" class="w-full h-56 object-cover" alt="آکادمی دانش">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h4 class="font-bold text-xl">آکادمی دانش</h4>
+                                <p class="text-sm text-zinc-500">پلتفرم آموزشی آنلاین</p>
+                            </div>
+                            <span class="text-xs px-3 py-1 bg-purple-100 text-purple-700 rounded-full">آموزشی</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About + Stats -->
+    <section id="about" class="section max-w-screen-xl mx-auto px-6 py-16">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="font-semibold text-indigo-600">درباره ما</span>
+                <h2 class="text-4xl font-extrabold tracking-tight mt-2">ما عاشق طراحی وب هستیم</h2>
+                <p class="mt-6 text-lg text-zinc-600">وب‌دیزاین از سال ۱۳۹۹ فعالیت خودش رو شروع کرده و امروز با تیمی حرفه‌ای، بیش از ۱۵۰ پروژه موفق رو تحویل داده.</p>
+            </div>
+            
+            <!-- Stats with Counter -->
+            <div class="grid grid-cols-3 gap-4">
+                <div class="bg-white border rounded-3xl p-6 text-center">
+                    <div class="text-4xl font-extrabold text-indigo-600 stat-number" data-target="150">0</div>
+                    <div class="text-sm mt-1 text-zinc-500">پروژه موفق</div>
+                </div>
+                <div class="bg-white border rounded-3xl p-6 text-center">
+                    <div class="text-4xl font-extrabold text-indigo-600 stat-number" data-target="98">0</div>
+                    <div class="text-sm mt-1 text-zinc-500">رضایت مشتری</div>
+                </div>
+                <div class="bg-white border rounded-3xl p-6 text-center">
+                    <div class="text-4xl font-extrabold text-indigo-600 stat-number" data-target="12">0</div>
+                    <div class="text-sm mt-1 text-zinc-500">نفر تیم</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section max-w-screen-xl mx-auto px-6 py-16">
+        <div class="bg-zinc-900 rounded-3xl p-10 md:p-14 text-white">
+            <div class="grid md:grid-cols-2 gap-x-12 gap-y-10">
+                <div>
+                    <h2 class="text-4xl font-extrabold tracking-tight">بیایید باهم کار کنیم</h2>
+                    <p class="mt-4 text-zinc-300">برای ارتباط سریع از تلگرام استفاده کنید:</p>
+                    
+                    <div class="mt-8 space-y-4">
+                        <a href="https://t.me/Tachim1388" target="_blank"
+                           class="flex items-center gap-x-4 bg-white/10 hover:bg-white/20 transition-all p-4 rounded-2xl">
+                            <i class="fa-brands fa-telegram text-[#229ED9] text-3xl"></i>
+                            <div>
+                                <div class="font-bold">@Tachim1388</div>
+                                <div class="text-sm text-zinc-400">آیدی من (Tachim)</div>
+                            </div>
+                        </a>
+                        
+                        <a href="https://t.me/ARTIN_HAM" target="_blank"
+                           class="flex items-center gap-x-4 bg-white/10 hover:bg-white/20 transition-all p-4 rounded-2xl">
+                            <i class="fa-brands fa-telegram text-[#229ED9] text-3xl"></i>
+                            <div>
+                                <div class="font-bold">@ARTIN_HAM</div>
+                                <div class="text-sm text-zinc-400">همکار (آرتین)</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Form -->
+                <form id="contact-form" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="text-sm text-zinc-300 block mb-1.5">نام و نام خانوادگی</label>
+                            <input type="text" required class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-5 py-3 text-white focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label class="text-sm text-zinc-300 block mb-1.5">ایمیل</label>
+                            <input type="email" required class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-5 py-3 text-white focus:outline-none focus:border-indigo-500">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="text-sm text-zinc-300 block mb-1.5">نوع پروژه</label>
+                        <select class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-5 py-3 text-white focus:outline-none focus:border-indigo-500">
+                            <option>طراحی وبسایت جدید</option>
+                            <option>بازطراحی وبسایت</option>
+                            <option>فروشگاه آنلاین</option>
+                            <option>سایر خدمات</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="text-sm text-zinc-300 block mb-1.5">توضیحات پروژه</label>
+                        <textarea rows="4" required class="w-full bg-zinc-800 border border-zinc-700 rounded-3xl px-5 py-3 text-white focus:outline-none focus:border-indigo-500"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full py-4 bg-white text-zinc-900 font-bold rounded-3xl hover:bg-zinc-100 transition-all">
+                        ارسال درخواست
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t bg-white">
+        <div class="max-w-screen-xl mx-auto px-6 py-8 text-sm flex flex-col md:flex-row justify-between items-center gap-y-3 text-zinc-500">
+            <div>© ۱۴۰۴ وب‌دیزاین — ساخته شده با عشق به طراحی وب</div>
+            <div class="flex gap-x-5">
+                <a href="https://t.me/Tachim1388" target="_blank" class="hover:text-zinc-700">@Tachim1388</a>
+                <a href="https://t.me/ARTIN_HAM" target="_blank" class="hover:text-zinc-700">@ARTIN_HAM</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top"
+            class="hidden fixed bottom-6 left-6 w-12 h-12 bg-zinc-900 text-white rounded-2xl shadow-xl flex items-center justify-center hover:bg-black transition-all z-50">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Modal -->
+    <div id="modal" onclick="hideModal()" class="hidden fixed inset-0 bg-black/60 z-[100] flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="modal bg-white rounded-3xl max-w-2xl w-full overflow-hidden">
+            <!-- Modal content same as before -->
+            <div class="relative">
+                <img id="modal-image" class="w-full h-72 object-cover" alt="">
+                <button onclick="hideModal()" class="absolute top-4 left-4 w-10 h-10 bg-white/90 rounded-full flex items-center justify-center">
+                    <i class="fa-solid fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-8">
+                <div id="modal-content"></div>
+                <div class="mt-8 flex gap-4">
+                    <button onclick="hideModal()" class="flex-1 py-3 border border-zinc-300 rounded-2xl font-semibold">بستن</button>
+                    <a href="#" id="modal-live-btn" class="flex-1 py-3 bg-zinc-900 text-white text-center rounded-2xl font-semibold hover:bg-black transition-all">مشاهده نسخه زنده</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-emerald-600 text-white px-6 py-3.5 rounded-2xl shadow-2xl items-center ga
